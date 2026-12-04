@@ -51,17 +51,31 @@ export function Navigation() {
             {/* Logo */}
             <a
               href="#top"
-              className="inline-flex shrink-0 items-center"
+              className={`inline-flex shrink-0 items-center gap-3 transition-colors ${
+                scrolled ? "text-espresso" : "text-bone"
+              }`}
               aria-label="Heaven & Eve — home"
             >
               <Image
                 src="/heaven-eve-logo.png"
-                alt="Heaven & Eve Coffee Café logo"
+                alt=""
                 width={64}
                 height={64}
                 className="h-12 w-12 object-contain sm:h-14 sm:w-14"
                 priority
               />
+              <span className="flex flex-col leading-none">
+                <span className="font-serif text-base font-semibold tracking-[0.08em] sm:text-lg">
+                  HEAVEN &amp; EVE
+                </span>
+                <span
+                  className={`mt-1.5 text-[0.55rem] uppercase tracking-[0.24em] ${
+                    scrolled ? "text-mocha" : "text-bone/75"
+                  }`}
+                >
+                  Coffee Café
+                </span>
+              </span>
             </a>
 
             {/* Desktop nav */}
@@ -112,15 +126,28 @@ export function Navigation() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between h-20 px-5">
-              <a href="#top" aria-label="Heaven & Eve — home">
+              <a
+                href="#top"
+                aria-label="Heaven & Eve — home"
+                className="flex items-center gap-3 text-espresso"
+                onClick={() => setOpen(false)}
+              >
                 <Image
                   src="/heaven-eve-logo.png"
-                  alt="Heaven & Eve Coffee Café logo"
+                  alt=""
                   width={64}
                   height={64}
                   className="h-12 w-12 object-contain"
                   priority
                 />
+                <span className="flex flex-col leading-none">
+                  <span className="font-serif text-base font-semibold tracking-[0.08em]">
+                    HEAVEN &amp; EVE
+                  </span>
+                  <span className="mt-1.5 text-[0.55rem] uppercase tracking-[0.24em] text-mocha">
+                    Coffee Café
+                  </span>
+                </span>
               </a>
               <button
                 onClick={() => setOpen(false)}

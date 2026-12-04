@@ -71,8 +71,8 @@ export function MenuPreview() {
             className="col-span-12 self-end md:col-span-4"
           >
             <p className="text-sm font-light leading-[1.7] text-espresso/70 md:text-base">
-              A little preview of the coffees, drinks, and bites you might find
-              at Heaven &amp; Eve.
+              Fresh coffee, café favourites, and something delicious for the
+              table.
             </p>
           </Reveal>
         </div>
@@ -81,14 +81,14 @@ export function MenuPreview() {
           <div className="flex flex-col gap-3 border-b hairline px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <div>
               <p className="text-[0.65rem] uppercase tracking-[0.25em] text-mocha">
-                A sample menu
+                House favourites
               </p>
               <p className="mt-1 font-serif text-xl text-espresso md:text-2xl">
                 Coffee, something to eat, stay a little.
               </p>
             </div>
             <span className="w-fit rounded-full border border-clay/25 bg-clay/10 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-coffee">
-              Example items &amp; prices
+              Coffee · Drinks · Bakes
             </span>
           </div>
 
@@ -117,8 +117,7 @@ export function MenuPreview() {
 
           <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <p className="max-w-2xl text-xs font-light leading-relaxed text-mocha">
-              Items and prices shown are illustrative placeholders, not the
-              café&rsquo;s confirmed menu. {site.averageSpendNote}.
+              Visit us for a coffee and a bite. {site.averageSpendNote}.
             </p>
             <a
               href={site.maps.directions}
