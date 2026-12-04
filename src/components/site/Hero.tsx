@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Coffee, Sparkles } from "lucide-react";
 import { IMG } from "@/lib/images";
 import { MagneticCTA } from "./Magnetic";
@@ -9,17 +9,26 @@ import { Reveal } from "./Reveal";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="top" className="relative bg-bone">
       {/* ──────────────────────────────────────────────────────────────
           PART 1 — Full-bleed image with headline overlaid
           ────────────────────────────────────────────────────────────── */}
-      <div className="relative mx-4 h-[72svh] min-h-[480px] overflow-hidden rounded-[1.75rem] bg-bark sm:mx-8 md:mx-10 md:h-[78svh]">
+      <div className="relative h-[72svh] min-h-[480px] overflow-hidden bg-bark md:h-[78svh]">
         <motion.div
           className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: EASE }}
+          initial={
+            prefersReducedMotion
+              ? false
+              : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+          }
+          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 1.15,
+            ease: EASE,
+          }}
         >
           <img
             src={IMG.hero}
@@ -37,13 +46,43 @@ export function Hero() {
         >
           <motion.h1
             className="whitespace-nowrap font-serif text-bone leading-none tracking-tight text-[clamp(1rem,5vw,5rem)]"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE, delay: 0.15 }}
           >
-            <span className="font-semibold">Coffee, food </span>
-            <span className="italic font-light text-latte">&amp; a little </span>
-            <span className="font-semibold">escape.</span>
+            <motion.span
+              className="inline-block font-semibold"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.75,
+                ease: EASE,
+                delay: prefersReducedMotion ? 0 : 0.55,
+              }}
+            >
+              Coffee, food{" "}
+            </motion.span>
+            <motion.span
+              className="inline-block font-light italic text-latte"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.75,
+                ease: EASE,
+                delay: prefersReducedMotion ? 0 : 0.72,
+              }}
+            >
+              &amp; a little{" "}
+            </motion.span>
+            <motion.span
+              className="inline-block font-semibold"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.75,
+                ease: EASE,
+                delay: prefersReducedMotion ? 0 : 0.89,
+              }}
+            >
+              escape.
+            </motion.span>
           </motion.h1>
         </div>
       </div>
