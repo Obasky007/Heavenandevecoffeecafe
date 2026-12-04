@@ -1,14 +1,13 @@
 // Heaven & Eve Coffee Café — brand constants
-// All facts verified via public web search (Instagram bio, review sites).
-// Anything unknown is left as a clearly-marked placeholder.
+// Verify operating details with the business before publishing changes to them.
 
 export const site = {
+  url: "https://heavenandevecafe.vercel.app",
   name: "HEAVEN & EVE",
   fullLegalName: "Heaven & Eve Coffee Café",
   tagline: "Heaven and Eve sent us down to build a playground in your mouth.",
   description:
     "An intimate coffee and lifestyle destination on the Lagos mainland — slow mornings, good conversations, and coffee worth staying for.",
-  // Verified via Instagram bio + multiple review sources
   location: {
     line1: "2b Doyin Omololu Street",
     line2: "off Demurin Street, Alapere",
@@ -17,8 +16,6 @@ export const site = {
     postalCode: "100244",
     country: "Nigeria",
   },
-  // Hours verified via Instagram bio + italawa.com.ng + Google review sources.
-  // Some sources differ on Sunday close time; we use the Instagram bio as primary.
   hours: [
     { day: "Monday", note: "Closed" },
     { day: "Tuesday", time: "8:30 AM — 10:00 PM" },
@@ -28,8 +25,6 @@ export const site = {
     { day: "Saturday", time: "8:30 AM — 10:00 PM" },
     { day: "Sunday", time: "12:00 PM — 11:00 PM" },
   ],
-  // Verified average spend per person — NOT per-item prices
-  averageSpendNote: "Average spend per person from ₦2,500",
   contact: {
     whatsapp: "", // To be supplied by Heaven & Eve team
     email: "", // To be supplied by Heaven & Eve team

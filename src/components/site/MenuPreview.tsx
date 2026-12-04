@@ -4,42 +4,21 @@ import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
-const MENU_ITEMS = [
+const MENU_CATEGORIES = [
   {
-    name: "House Espresso",
-    description: "A rich, balanced shot with a smooth finish.",
-    category: "Coffee",
-    price: "₦2,500",
+    name: "Coffee & espresso",
+    description: "A coffee break, made just the way you like it.",
+    category: "From the coffee bar",
   },
   {
-    name: "Café Latte",
-    description: "Fresh espresso with silky steamed milk.",
-    category: "Coffee",
-    price: "₦4,000",
+    name: "Food & café favourites",
+    description: "Something lovely to enjoy around the table.",
+    category: "For the appetite",
   },
   {
-    name: "Iced Coffee",
-    description: "Chilled coffee, poured over ice.",
-    category: "Coffee",
-    price: "₦4,500",
-  },
-  {
-    name: "Fresh Orange Juice",
-    description: "Freshly pressed and served chilled.",
-    category: "Drinks",
-    price: "₦3,500",
-  },
-  {
-    name: "Butter Croissant",
-    description: "A flaky, buttery café classic.",
-    category: "Bakery",
-    price: "₦3,500",
-  },
-  {
-    name: "Avocado Toast",
-    description: "Sourdough topped with avocado and a little seasoning.",
-    category: "Breakfast",
-    price: "₦7,500",
+    name: "Bakes & sweet treats",
+    description: "A little something to go with your coffee.",
+    category: "For the sweet tooth",
   },
 ];
 
@@ -71,8 +50,8 @@ export function MenuPreview() {
             className="col-span-12 self-end md:col-span-4"
           >
             <p className="text-sm font-light leading-[1.7] text-espresso/70 md:text-base">
-              Fresh coffee, café favourites, and something delicious for the
-              table.
+              Come for coffee, stay for a bite. Ask us what&rsquo;s on the menu
+              today.
             </p>
           </Reveal>
         </div>
@@ -81,19 +60,19 @@ export function MenuPreview() {
           <div className="flex flex-col gap-3 border-b hairline px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <div>
               <p className="text-[0.65rem] uppercase tracking-[0.25em] text-mocha">
-                House favourites
+                At the counter
               </p>
               <p className="mt-1 font-serif text-xl text-espresso md:text-2xl">
-                Coffee, something to eat, stay a little.
+                Coffee, food &amp; a little time to yourself.
               </p>
             </div>
             <span className="w-fit rounded-full border border-clay/25 bg-clay/10 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-coffee">
-              Coffee · Drinks · Bakes
+              Coffee · Food · Treats
             </span>
           </div>
 
           <Stagger className="grid grid-cols-1 gap-x-10 px-6 md:grid-cols-2 md:px-9">
-            {MENU_ITEMS.map((item) => (
+            {MENU_CATEGORIES.map((item) => (
               <StaggerItem key={item.name}>
                 <article className="group flex h-full items-start justify-between gap-5 border-b hairline py-5 transition-colors duration-200 hover:bg-paper/60 md:py-6">
                   <div className="min-w-0">
@@ -107,9 +86,6 @@ export function MenuPreview() {
                       {item.description}
                     </p>
                   </div>
-                  <span className="shrink-0 pt-5 font-serif text-base tabular-nums text-espresso md:text-lg">
-                    {item.price}
-                  </span>
                 </article>
               </StaggerItem>
             ))}
@@ -117,15 +93,15 @@ export function MenuPreview() {
 
           <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <p className="max-w-2xl text-xs font-light leading-relaxed text-mocha">
-              Visit us for a coffee and a bite. {site.averageSpendNote}.
+              For today&rsquo;s menu and prices, reach out to us on Instagram.
             </p>
             <a
-              href={site.maps.directions}
+              href={site.social.instagram}
               target="_blank"
               rel="noreferrer noopener"
               className="group inline-flex shrink-0 items-center gap-2 text-[0.68rem] uppercase tracking-[0.17em] text-espresso"
             >
-              Visit the café
+              Ask us on Instagram
               <ArrowUpRight
                 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"

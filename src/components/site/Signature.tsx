@@ -17,8 +17,8 @@ const SIGNATURES: Sig[] = [
   {
     num: "01",
     label: "Coffee",
-    title: "Pulled by hand, every cup.",
-    copy: "Single house roast — full-bodied, low bitterness, dialed in fresh every morning. Espresso, cappuccino, long black, and a slow brew if you've got the time.",
+    title: "Coffee, made with care.",
+    copy: "From espresso to iced coffee, find a cup to suit the moment.",
     img: IMG.sigCoffee,
     alt: "Barista pulling a fresh espresso shot at the counter",
     variant: "tall-left",
@@ -26,8 +26,8 @@ const SIGNATURES: Sig[] = [
   {
     num: "02",
     label: "Breakfast",
-    title: "Plates that earn the morning.",
-    copy: "A short breakfast menu that changes with what's good on the day — eggs, toast, fruit, something sweet. Nothing fussy. Everything warm.",
+    title: "Something good to start the day.",
+    copy: "Settle in for breakfast and café favourites, made for slow mornings and easy conversation.",
     img: IMG.sigBreakfast,
     alt: "Breakfast spread on the table — flat lay, natural light",
     variant: "wide-right",
@@ -35,8 +35,8 @@ const SIGNATURES: Sig[] = [
   {
     num: "03",
     label: "Pastries",
-    title: "Baked in-house, served warm.",
-    copy: "Croissants, tea cake, and a rotating selection of small bakes — laminated properly, proofed overnight, pulled from the oven through the morning.",
+    title: "A little something sweet.",
+    copy: "Pair your coffee with a bake or treat and make a little more time for yourself.",
     img: IMG.sigPastries,
     alt: "Torn croissant, flaky layers, close up",
     variant: "tall-right",
@@ -44,8 +44,8 @@ const SIGNATURES: Sig[] = [
   {
     num: "04",
     label: "Drinks",
-    title: "Cold, pressed, poured fresh.",
-    copy: "Freshly pressed juices, iced coffees, and a small list of non-alcoholic drinks built for Lagos afternoons — bright, cold, and not too sweet.",
+    title: "A refreshing change of pace.",
+    copy: "Explore a cool, refreshing drink alongside your café favourites.",
     img: IMG.sigDrinks,
     alt: "Iced latte in a tall glass, daylight",
     variant: "wide-left",
@@ -132,6 +132,7 @@ function SignatureRow({ sig, index }: { sig: Sig; index: number }) {
           src={sig.img}
           alt={sig.alt}
           className="w-full h-full object-cover"
+          loading="lazy"
           data-cursor="image"
         />
         {/* Number badge — large, contemporary */}

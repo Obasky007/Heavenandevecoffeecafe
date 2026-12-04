@@ -110,25 +110,30 @@ export function Visit() {
                     Opening Hours
                   </p>
                   <ul className="space-y-2.5">
-                    {site.hours.map((h) => (
-                      <li
-                        key={h.day}
-                        className="flex items-baseline justify-between gap-4 text-sm md:text-[0.95rem] border-b hairline-light pb-2.5 last:border-0"
-                      >
-                        <span className="text-bone/85 font-light">
-                          {h.day}
-                        </span>
-                        <span
-                          className={`font-serif tabular-nums ${
-                            h.note === "Closed"
-                              ? "text-latte/50 italic"
-                              : "text-bone"
-                          }`}
+                    {site.hours.map((h) => {
+                      const hoursText = "note" in h ? h.note : h.time;
+                      const isClosed = hoursText === "Closed";
+
+                      return (
+                        <li
+                          key={h.day}
+                          className="flex items-baseline justify-between gap-4 text-sm md:text-[0.95rem] border-b hairline-light pb-2.5 last:border-0"
                         >
-                          {h.note || h.time}
-                        </span>
-                      </li>
-                    ))}
+                          <span className="text-bone/85 font-light">
+                            {h.day}
+                          </span>
+                          <span
+                            className={`font-serif tabular-nums ${
+                              isClosed
+                                ? "text-latte/50 italic"
+                                : "text-bone"
+                            }`}
+                          >
+                            {hoursText}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -171,12 +176,6 @@ export function Visit() {
                       X
                     </a>
                   </div>
-                  <p className="text-bone/60 text-xs font-light mb-1">
-                    Avg. spend
-                  </p>
-                  <p className="text-bone/85 text-sm font-light">
-                    {site.averageSpendNote}
-                  </p>
                 </div>
               </div>
             </div>
@@ -210,8 +209,8 @@ export function Visit() {
             {site.contact.whatsapp ? "WhatsApp Us" : "Message us on Instagram"}
           </MagneticCTA>
           <span className="text-bone/45 text-xs font-light leading-relaxed sm:ml-auto max-w-xs">
-            Reservations not required for regular visits. For private bookings
-            or large groups, please message us on Instagram.
+            For private bookings, group visits, or questions before you come,
+            message us on Instagram.
           </span>
         </Reveal>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 
@@ -19,6 +20,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "Heaven & Eve Coffee Café — Lagos",
   description:
     "An intimate coffee and lifestyle destination on the Lagos mainland. Slow mornings, good conversations, and coffee worth staying for. Ketu, Alapere, Lagos.",
@@ -36,6 +38,9 @@ export const metadata: Metadata = {
     icon: "/heaven-eve-logo.png",
     apple: "/heaven-eve-logo.png",
   },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Heaven & Eve Coffee Café — Lagos",
     description:
@@ -43,6 +48,15 @@ export const metadata: Metadata = {
     siteName: "Heaven & Eve Coffee Café",
     type: "website",
     locale: "en_NG",
+    url: site.url,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Heaven & Eve Coffee Café, Lagos",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -51,6 +65,7 @@ export const metadata: Metadata = {
       "Coffee, food & a little escape. An intimate café on the Lagos mainland.",
     site: "@heavenandeveCC",
     creator: "@heavenandeveCC",
+    images: ["/opengraph-image"],
   },
 };
 

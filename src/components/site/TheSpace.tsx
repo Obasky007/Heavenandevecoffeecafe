@@ -38,6 +38,7 @@ export function TheSpace() {
             src={IMG.spaceFull}
             alt="The café — warm wood, low light, the kind of room you settle into"
             className="w-full h-full object-cover"
+            loading="lazy"
             data-cursor="image"
           />
         </div>
@@ -102,6 +103,7 @@ export function TheSpace() {
                   src={s.img}
                   alt={s.alt}
                   className="w-full h-full object-cover"
+                  loading="lazy"
                   data-cursor="image"
                 />
               </div>

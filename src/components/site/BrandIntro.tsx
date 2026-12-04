@@ -30,6 +30,7 @@ export function BrandIntro() {
               src={IMG.brandLarge}
               alt="A corner of the café — warm wood, plants, and the kind of light you want to sit in"
               className="w-full h-full object-cover"
+              loading="lazy"
               data-cursor="image"
             />
             {/* Floating tag on image */}
@@ -79,6 +80,7 @@ export function BrandIntro() {
                 src={IMG.brandSmall}
                 alt="Coffee, close — the thing we actually came for"
                 className="w-full h-full object-cover"
+                loading="lazy"
                 data-cursor="image"
               />
             </Reveal>

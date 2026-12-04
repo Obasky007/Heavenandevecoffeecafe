@@ -34,6 +34,8 @@ export function Hero() {
             src={IMG.hero}
             alt="Inside Heaven & Eve — warm wood, soft daylight, the counter where coffee is made"
             className="w-full h-full object-cover"
+            loading="eager"
+            fetchPriority="high"
             data-cursor="image"
           />
           {/* Grade for headline legibility — gentle top + bottom vignette */}
@@ -190,6 +192,7 @@ function Polaroid({
           src={src}
           alt={alt}
           className="w-full h-full object-cover"
+          loading="lazy"
         />
       </div>
       <figcaption className="absolute bottom-3 left-3 right-3 text-center font-serif italic text-coffee text-sm">

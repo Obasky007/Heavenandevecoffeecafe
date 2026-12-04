@@ -8,10 +8,26 @@ import { TheSpace } from "@/components/site/TheSpace";
 import { Social } from "@/components/site/Social";
 import { Visit } from "@/components/site/Visit";
 import { Footer } from "@/components/site/Footer";
+import { site } from "@/lib/site";
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: site.fullLegalName,
+  url: site.url,
+  logo: `${site.url}/heaven-eve-logo.png`,
+  sameAs: [site.social.instagram, site.social.x],
+};
 
 export default function Home() {
   return (
     <main className="min-h-screen flex flex-col bg-bone text-espresso relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Cursor />
       <Navigation />
       <Hero />

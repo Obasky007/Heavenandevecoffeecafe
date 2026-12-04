@@ -22,13 +22,13 @@ export function Magnetic({
   onClick,
   ...rest
 }: MagneticProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 200, damping: 18, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 200, damping: 18, mass: 0.4 });
 
-  function onMove(e: MouseEvent<HTMLDivElement>) {
+  function onMove(e: MouseEvent<HTMLElement>) {
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -42,21 +42,52 @@ export function Magnetic({
     y.set(0);
   }
 
-  const MotionTag = motion[as] as typeof motion.div;
+  const sharedProps = {
+    className,
+    style: { x: sx, y: sy },
+    onMouseMove: onMove,
+    onMouseLeave: onLeave,
+    onClick,
+    ...rest,
+  };
+
+  if (as === "a") {
+    return (
+      <motion.a
+        ref={(element) => {
+          ref.current = element;
+        }}
+        href={href}
+        {...sharedProps}
+      >
+        {children}
+      </motion.a>
+    );
+  }
+
+  if (as === "button") {
+    return (
+      <motion.button
+        ref={(element) => {
+          ref.current = element;
+        }}
+        type="button"
+        {...sharedProps}
+      >
+        {children}
+      </motion.button>
+    );
+  }
 
   return (
-    <MotionTag
-      ref={ref as never}
-      className={className}
-      style={{ x: sx, y: sy }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      onClick={onClick}
-      href={href}
-      {...rest}
+    <motion.div
+      ref={(element) => {
+        ref.current = element;
+      }}
+      {...sharedProps}
     >
       {children}
-    </MotionTag>
+    </motion.div>
   );
 }
 

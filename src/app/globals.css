@@ -125,7 +125,8 @@
     @apply border-border outline-ring/50;
   }
   html {
-      scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     position: relative;
@@ -139,6 +140,17 @@
     background: #1a120c;
     color: #f4efe6;
   }
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #b85c3b;
+  outline-offset: 4px;
 }
 
 /* Editorial typography utilities */
