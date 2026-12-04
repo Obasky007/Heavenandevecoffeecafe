@@ -1,0 +1,161 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Coffee, Sparkles } from "lucide-react";
+import { IMG } from "@/lib/images";
+import { MagneticCTA } from "./Magnetic";
+import { Reveal } from "./Reveal";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function Hero() {
+  return (
+    <section id="top" className="relative bg-bone">
+      {/* ──────────────────────────────────────────────────────────────
+          PART 1 — Full-bleed image with headline overlaid
+          ────────────────────────────────────────────────────────────── */}
+      <div className="relative mx-4 h-[72svh] min-h-[480px] overflow-hidden rounded-[1.75rem] bg-bark sm:mx-8 md:mx-10 md:h-[78svh]">
+        <motion.div
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          <img
+            src={IMG.hero}
+            alt="Inside Heaven & Eve — warm wood, soft daylight, the counter where coffee is made"
+            className="w-full h-full object-cover"
+            data-cursor="image"
+          />
+          {/* Grade for headline legibility — gentle top + bottom vignette */}
+          <div className="absolute inset-0 bg-gradient-to-b from-espresso/40 via-espresso/10 to-espresso/70" />
+        </motion.div>
+
+        {/* Headline — anchored along the bottom of the image */}
+        <div
+          className="absolute inset-x-0 bottom-0 z-10 px-4 pb-8 text-center sm:px-8 md:pb-12 lg:px-12"
+        >
+          <motion.h1
+            className="whitespace-nowrap font-serif text-bone leading-none tracking-tight text-[clamp(1rem,5vw,5rem)]"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: EASE, delay: 0.15 }}
+          >
+            <span className="font-semibold">Coffee, food </span>
+            <span className="italic font-light text-latte">&amp; a little </span>
+            <span className="font-semibold">escape.</span>
+          </motion.h1>
+        </div>
+      </div>
+
+      {/* ──────────────────────────────────────────────────────────────
+          PART 2 — Wording + CTA section (cream, below the image)
+          Two angled polaroid-style accents on the sides (desktop only),
+          matching the reference composition.
+          ────────────────────────────────────────────────────────────── */}
+      <div className="relative bg-bone grain py-20 md:py-28 overflow-hidden">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-12 gap-y-12 md:gap-x-8 items-center">
+            {/* Left polaroid — desktop only */}
+            <Reveal className="hidden md:block md:col-span-3 lg:col-span-3">
+              <Polaroid
+                src={IMG.sigCoffee}
+                alt="Barista pulling a fresh espresso shot at the counter"
+                caption="the pour"
+                className="polaroid-float-left"
+              />
+            </Reveal>
+
+            {/* Center — icon + copy + CTAs */}
+            <Reveal
+              className="col-span-12 md:col-span-6 lg:col-span-6 text-center flex flex-col items-center"
+              delay={0.08}
+            >
+              {/* Coffee cup icon — small accent from the reference */}
+              <span className="group relative inline-flex items-center justify-center w-12 h-12 mb-7 rounded-full border hairline text-coffee transition-transform duration-300 hover:scale-105">
+                <Coffee
+                  className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <Sparkles
+                  className="absolute -top-1 -right-1 w-4 h-4 text-clay transition-transform duration-300 group-hover:scale-125"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </span>
+
+              <p className="text-espresso max-w-md text-base md:text-lg leading-[1.7] font-light">
+                A small café tucked into Ketu — built for slow mornings,
+                quiet work, and conversations that run long past the last
+                cup.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mt-9">
+                <MagneticCTA
+                  href="#menu"
+                  variant="solid"
+                  cursorLabel="MENU"
+                >
+                  Explore Menu
+                </MagneticCTA>
+                <MagneticCTA
+                  href="#visit"
+                  variant="outline"
+                  cursorLabel="GO"
+                >
+                  Visit Heaven & Eve
+                </MagneticCTA>
+              </div>
+            </Reveal>
+
+            {/* Right polaroid — desktop only */}
+            <Reveal
+              className="hidden md:block md:col-span-3 lg:col-span-3"
+              delay={0.16}
+            >
+              <Polaroid
+                src={IMG.menuLatte}
+                alt="Latte with latte art in a ceramic cup"
+                caption="the cup"
+                className="polaroid-float-right"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Polaroid-style accent — a small framed photo with a caption,
+   styled like a stuck-on print from the reference composition. ── */
+function Polaroid({
+  src,
+  alt,
+  caption,
+  className,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  className: string;
+}) {
+  return (
+    <figure
+      className={`img-hover relative bg-ivory p-3 pb-12 shadow-[0_18px_40px_-18px_rgba(26,18,12,0.45)] ${className}`}
+      data-cursor="image"
+    >
+      <div className="aspect-[3/4] overflow-hidden bg-paper">
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <figcaption className="absolute bottom-3 left-3 right-3 text-center font-serif italic text-coffee text-sm">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
