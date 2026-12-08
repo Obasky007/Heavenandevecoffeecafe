@@ -13,7 +13,7 @@ const LINKS = [
   { label: "Visit", href: "#visit" },
 ];
 
-export function Navigation() {
+export function Navigation({ revealed = true }: { revealed?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -71,7 +71,11 @@ export function Navigation() {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={false}
+        animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        aria-hidden={!revealed}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "bg-bone/92 backdrop-blur-md border-b hairline"
@@ -120,7 +124,11 @@ export function Navigation() {
                 <a
                   key={l.href}
                   href={l.href}
-                  className="link-underline text-[0.78rem] tracking-[0.18em] uppercase text-espresso/80 hover:text-espresso transition-colors"
+                  className={`link-underline text-[0.78rem] tracking-[0.18em] uppercase transition-colors ${
+                    scrolled
+                      ? "text-espresso/80 hover:text-espresso"
+                      : "text-bone/85 hover:text-bone"
+                  }`}
                 >
                   {l.label}
                 </a>
@@ -137,7 +145,9 @@ export function Navigation() {
             {/* Mobile trigger */}
             <button
               ref={menuButtonRef}
-              className="md:hidden group relative p-2 -mr-2 text-espresso transition-transform duration-300 hover:scale-105"
+              className={`md:hidden group relative p-2 -mr-2 transition-transform duration-300 hover:scale-105 ${
+                scrolled ? "text-espresso" : "text-bone"
+              }`}
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
@@ -152,7 +162,7 @@ export function Navigation() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile menu overlay */}
       <AnimatePresence>

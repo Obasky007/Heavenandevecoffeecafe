@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Cursor } from "@/components/site/Cursor";
 import { Navigation } from "@/components/site/Navigation";
 import { Hero } from "@/components/site/Hero";
@@ -20,6 +23,8 @@ const localBusinessJsonLd = {
 };
 
 export default function Home() {
+  const [heroRevealed, setHeroRevealed] = useState(false);
+
   return (
     <main className="min-h-screen flex flex-col bg-bone text-espresso relative">
       <script
@@ -29,8 +34,8 @@ export default function Home() {
         }}
       />
       <Cursor />
-      <Navigation />
-      <Hero />
+      <Navigation revealed={heroRevealed} />
+      <Hero onReveal={() => setHeroRevealed(true)} />
       <BrandIntro />
       <Signature />
       <MenuPreview />

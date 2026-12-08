@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Coffee, Sparkles } from "lucide-react";
 import { IMG } from "@/lib/images";
 import { MagneticCTA } from "./Magnetic";
@@ -8,96 +9,139 @@ import { Reveal } from "./Reveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero() {
+export function Hero({ onReveal }: { onReveal?: () => void }) {
   const prefersReducedMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    if (revealed) onReveal?.();
+  }, [onReveal, revealed]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setRevealed(true);
+    }
+  }, [prefersReducedMotion]);
+
+  function revealHero() {
+    setRevealed(true);
+  }
 
   return (
     <section id="top" className="relative bg-bone">
-      {/* ──────────────────────────────────────────────────────────────
-          PART 1 — Full-bleed image with headline overlaid
-          ────────────────────────────────────────────────────────────── */}
+      {/* Reserved hero position. The fixed intro video animates into this space. */}
       <div className="relative h-[72svh] min-h-[480px] overflow-hidden bg-bark md:h-[78svh]">
         <motion.div
-          className="absolute inset-0"
+          className={
+            revealed
+              ? "absolute inset-x-0 top-0 z-10 h-[72svh] overflow-hidden bg-bark md:h-[78svh]"
+              : "fixed inset-x-0 top-0 z-40 h-[100svh] overflow-hidden bg-bark"
+          }
           initial={
             prefersReducedMotion
               ? false
-              : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+              : { height: "100svh", opacity: 0, clipPath: "inset(0 0 100% 0)" }
           }
-          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          animate={
+            revealed
+              ? { height: "72svh", opacity: 1, clipPath: "inset(0 0 0% 0)" }
+              : { height: "100svh", opacity: 1, clipPath: "inset(0 0 0% 0)" }
+          }
           transition={{
-            duration: prefersReducedMotion ? 0 : 1.15,
-            ease: EASE,
+            height: { duration: prefersReducedMotion ? 0 : 1.35, ease: EASE },
+            opacity: { duration: prefersReducedMotion ? 0 : 0.55, ease: EASE },
+            clipPath: { duration: prefersReducedMotion ? 0 : 1.15, ease: EASE },
           }}
         >
-          <img
-            src={IMG.hero}
-            alt="Inside Heaven & Eve — warm wood, soft daylight, the counter where coffee is made"
-            className="w-full h-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-            data-cursor="image"
+          <video
+            src="/hero-coffee.mp4"
+            className="h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onLoadedMetadata={(event) => {
+              const video = event.currentTarget;
+              if (video.duration > 0) {
+                window.setTimeout(revealHero, Math.min(video.duration * 500, 8000));
+              }
+            }}
+            onTimeUpdate={(event) => {
+              const video = event.currentTarget;
+              if (video.duration > 0 && video.currentTime >= video.duration / 2) {
+                revealHero();
+              }
+            }}
+            onError={revealHero}
           />
-          {/* Grade for headline legibility — gentle top + bottom vignette */}
           <div className="absolute inset-0 bg-gradient-to-b from-espresso/40 via-espresso/10 to-espresso/70" />
+
+          <motion.div
+            className="absolute inset-x-0 bottom-0 z-10 px-4 pb-8 text-center sm:px-8 md:pb-12 lg:px-12"
+            initial={false}
+            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE }}
+          >
+            <motion.h1 className="whitespace-nowrap font-serif text-bone leading-none tracking-tight text-[clamp(1rem,5vw,5rem)]">
+              <motion.span
+                className="inline-block font-semibold"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.75,
+                  ease: EASE,
+                  delay: prefersReducedMotion ? 0 : 0.55,
+                }}
+              >
+                Coffee, food{" "}
+              </motion.span>
+              <motion.span
+                className="inline-block font-light italic text-latte"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.75,
+                  ease: EASE,
+                  delay: prefersReducedMotion ? 0 : 0.72,
+                }}
+              >
+                &amp; a little{" "}
+              </motion.span>
+              <motion.span
+                className="inline-block font-semibold"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.75,
+                  ease: EASE,
+                  delay: prefersReducedMotion ? 0 : 0.89,
+                }}
+              >
+                escape.
+              </motion.span>
+            </motion.h1>
+          </motion.div>
         </motion.div>
 
-        {/* Headline — anchored along the bottom of the image */}
+        {/* Static place-holder beneath the animated intro. */}
         <div
-          className="absolute inset-x-0 bottom-0 z-10 px-4 pb-8 text-center sm:px-8 md:pb-12 lg:px-12"
-        >
-          <motion.h1
-            className="whitespace-nowrap font-serif text-bone leading-none tracking-tight text-[clamp(1rem,5vw,5rem)]"
-          >
-            <motion.span
-              className="inline-block font-semibold"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.75,
-                ease: EASE,
-                delay: prefersReducedMotion ? 0 : 0.55,
-              }}
-            >
-              Coffee, food{" "}
-            </motion.span>
-            <motion.span
-              className="inline-block font-light italic text-latte"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.75,
-                ease: EASE,
-                delay: prefersReducedMotion ? 0 : 0.72,
-              }}
-            >
-              &amp; a little{" "}
-            </motion.span>
-            <motion.span
-              className="inline-block font-semibold"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.75,
-                ease: EASE,
-                delay: prefersReducedMotion ? 0 : 0.89,
-              }}
-            >
-              escape.
-            </motion.span>
-          </motion.h1>
-        </div>
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "linear-gradient(135deg, #2b1b13, #7a5a43)" }}
+        />
       </div>
 
-      {/* ──────────────────────────────────────────────────────────────
-          PART 2 — Wording + CTA section (cream, below the image)
-          Two angled polaroid-style accents on the sides (desktop only),
-          matching the reference composition.
-          ────────────────────────────────────────────────────────────── */}
-      <div className="relative bg-bone grain py-20 md:py-28 overflow-hidden">
+      <motion.div
+        className="relative bg-bone grain py-20 md:py-28 overflow-hidden"
+        inert={!revealed}
+        initial={false}
+        animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE }}
+      >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-12 gap-y-12 md:gap-x-8 items-center">
-            {/* Left polaroid — desktop only */}
             <Reveal className="hidden md:block md:col-span-3 lg:col-span-3">
               <Polaroid
                 src={IMG.sigCoffee}
@@ -107,12 +151,10 @@ export function Hero() {
               />
             </Reveal>
 
-            {/* Center — icon + copy + CTAs */}
             <Reveal
               className="col-span-12 md:col-span-6 lg:col-span-6 text-center flex flex-col items-center"
               delay={0.08}
             >
-              {/* Coffee cup icon — small accent from the reference */}
               <span className="group relative inline-flex items-center justify-center w-12 h-12 mb-7 rounded-full border hairline text-coffee transition-transform duration-300 hover:scale-105">
                 <Coffee
                   className="w-5 h-5 transition-transform duration-300 group-hover:scale-110"
@@ -133,24 +175,15 @@ export function Hero() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mt-9">
-                <MagneticCTA
-                  href="#menu"
-                  variant="solid"
-                  cursorLabel="MENU"
-                >
+                <MagneticCTA href="#menu" variant="solid" cursorLabel="MENU">
                   Explore Menu
                 </MagneticCTA>
-                <MagneticCTA
-                  href="#visit"
-                  variant="outline"
-                  cursorLabel="GO"
-                >
-                  Visit Heaven & Eve
+                <MagneticCTA href="#visit" variant="outline" cursorLabel="GO">
+                  Visit Heaven &amp; Eve
                 </MagneticCTA>
               </div>
             </Reveal>
 
-            {/* Right polaroid — desktop only */}
             <Reveal
               className="hidden md:block md:col-span-3 lg:col-span-3"
               delay={0.16}
@@ -164,7 +197,7 @@ export function Hero() {
             </Reveal>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
