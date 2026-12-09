@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { site } from "@/lib/site";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
 const MENU_CATEGORIES = [
@@ -124,24 +122,6 @@ export function MenuPreview() {
             ))}
           </Stagger>
 
-          <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
-            <p className="max-w-2xl text-xs font-light leading-relaxed text-mocha">
-              Menu availability and prices may change. Check with us for the
-              latest selection.
-            </p>
-            <a
-              href={site.social.instagram}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="group inline-flex shrink-0 items-center gap-2 text-[0.68rem] uppercase tracking-[0.17em] text-espresso"
-            >
-              Ask us on Instagram
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
         </div>
       </div>
     </section>

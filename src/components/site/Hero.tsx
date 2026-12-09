@@ -28,14 +28,17 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
   }
 
   return (
-    <section id="top" className="relative bg-bone">
+    <section
+      id="top"
+      className={`relative isolate bg-bone ${revealed ? "" : "z-40"}`}
+    >
       {/* Reserved hero position. The fixed intro video animates into this space. */}
-      <div className="relative h-[72svh] min-h-[480px] overflow-hidden bg-bark md:h-[78svh]">
+      <div className="sticky top-0 z-0 h-[72svh] min-h-[360px] max-h-[780px] overflow-hidden bg-bark md:h-[78svh]">
         <motion.div
           className={
             revealed
-              ? "absolute inset-x-0 top-0 z-10 h-[72svh] overflow-hidden bg-bark md:h-[78svh]"
-              : "fixed inset-x-0 top-0 z-40 h-[100svh] overflow-hidden bg-bark"
+              ? "absolute inset-x-0 top-0 z-10 h-[72svh] min-h-[360px] max-h-[780px] overflow-hidden bg-bark md:h-[78svh]"
+              : "fixed inset-x-0 top-0 z-40 h-[100svh] min-h-[360px] overflow-hidden bg-bark"
           }
           initial={
             prefersReducedMotion
@@ -85,7 +88,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
             animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE }}
           >
-            <motion.h1 className="whitespace-nowrap font-serif text-bone leading-none tracking-tight text-[clamp(1rem,5vw,5rem)]">
+            <motion.h1 className="mx-auto max-w-[18ch] text-balance font-serif text-bone leading-none tracking-tight text-[clamp(2rem,7.2vw,5rem)]">
               <motion.span
                 className="inline-block font-semibold"
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
@@ -134,7 +137,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
       </div>
 
       <motion.div
-        className="relative bg-bone grain py-20 md:py-28 overflow-hidden"
+        className="relative z-10 bg-bone grain py-16 sm:py-20 md:py-28 overflow-hidden"
         inert={!revealed}
         initial={false}
         animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}

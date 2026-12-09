@@ -76,11 +76,12 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
         animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         aria-hidden={!revealed}
+        inert={!revealed}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "bg-bone/92 backdrop-blur-md border-b hairline"
             : "bg-transparent border-b border-transparent"
-        }`}
+        } ${revealed ? "" : "pointer-events-none"}`}
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div
@@ -119,7 +120,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             </a>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-10">
+            <nav className="hidden lg:flex items-center gap-10">
               {LINKS.map((l) => (
                 <a
                   key={l.href}
@@ -136,7 +137,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <MagneticCTA href="#visit" variant="solid" cursorLabel="GO">
                 Visit Us
               </MagneticCTA>
@@ -145,7 +146,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             {/* Mobile trigger */}
             <button
               ref={menuButtonRef}
-              className={`md:hidden group relative p-2 -mr-2 transition-transform duration-300 hover:scale-105 ${
+              className={`lg:hidden group relative p-2 -mr-2 transition-transform duration-300 hover:scale-105 ${
                 scrolled ? "text-espresso" : "text-bone"
               }`}
               onClick={() => setOpen(true)}
@@ -173,7 +174,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            className="fixed inset-0 z-[60] bg-bone grain md:hidden"
+            className="fixed inset-0 z-[60] overflow-y-auto bg-bone grain lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

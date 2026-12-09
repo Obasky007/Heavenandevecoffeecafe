@@ -75,14 +75,14 @@ export function Footer() {
                   href={site.social.instagram}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group inline-flex items-center gap-2 link-underline text-espresso/85 text-sm md:text-[0.95rem] font-light"
+                  className="group inline-flex max-w-full items-center gap-2 link-underline text-espresso/85 text-sm md:text-[0.95rem] font-light"
                 >
                   <Instagram
                     className="w-7 h-7 rounded-full border border-clay/30 bg-clay/10 p-1.5 text-clay transition-transform duration-300 group-hover:scale-105"
                     strokeWidth={1.7}
                     aria-hidden="true"
                   />
-                  {site.social.instagramHandle}
+                  <span className="break-all">{site.social.instagramHandle}</span>
                 </a>
               </li>
               <li>
@@ -90,12 +90,12 @@ export function Footer() {
                   href={site.social.x}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group inline-flex items-center gap-2 link-underline text-espresso/85 text-sm md:text-[0.95rem] font-light"
+                  className="group inline-flex max-w-full items-center gap-2 link-underline text-espresso/85 text-sm md:text-[0.95rem] font-light"
                 >
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-clay/30 bg-clay/10 p-1.5 text-clay transition-transform duration-300 group-hover:scale-105">
                     <XBrandIcon className="h-full w-full" />
                   </span>
-                  {site.social.xHandle}
+                  <span className="break-all">{site.social.xHandle}</span>
                 </a>
               </li>
             </ul>

@@ -76,7 +76,7 @@ export function TheSpace() {
       <div className="py-16 md:py-24 overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 mb-8 md:mb-10">
           <Reveal>
-            <div className="flex items-end justify-between gap-6">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
               <p className="text-bone/65 text-sm md:text-base font-light max-w-xs leading-relaxed">
                 Small moments from inside the room — daylight, hands, the
                 counter, the corners.

@@ -52,7 +52,7 @@ export function Visit() {
         {/* Body grid */}
         <div className="grid grid-cols-12 gap-y-12 md:gap-x-10">
           {/* Location card */}
-          <Reveal className="col-span-12 md:col-span-5">
+          <Reveal className="col-span-12 md:col-span-6 lg:col-span-5">
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
                 <MapPin
@@ -96,7 +96,7 @@ export function Visit() {
           {/* Hours card */}
           <Reveal
             delay={0.1}
-            className="col-span-12 md:col-span-4 md:col-start-7"
+            className="col-span-12 md:col-span-6 md:col-start-7 lg:col-span-3"
           >
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
@@ -143,7 +143,7 @@ export function Visit() {
           {/* Contact card */}
           <Reveal
             delay={0.2}
-            className="col-span-12 md:col-span-3 md:col-start-10"
+            className="col-span-12 md:col-span-6 lg:col-span-3 lg:col-start-10"
           >
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
