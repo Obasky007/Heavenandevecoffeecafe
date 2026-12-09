@@ -1,48 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-
-const MENU_CATEGORIES = [
-  {
-    name: "Coffee & drinks",
-    items: [
-      { name: "Latte", price: "₦6,000" },
-      { name: "Ice Chocolate", price: "₦6,500" },
-      { name: "Chapman Drink", price: "₦6,500" },
-      { name: "Iced Matcha Latte", price: "₦10,000" },
-      { name: "Oreo Milkshake", price: "₦10,000" },
-      { name: "Strawberry Milkshake", price: "₦10,000" },
-      { name: "Heaven & Eve Espresso Affogato", price: "₦16,000" },
-      { name: "Chemex brew, iced coffee, flavoured teas, juices & smoothies" },
-    ],
-  },
-  {
-    name: "Breakfast & light bites",
-    items: [
-      { name: "Butter toast / bread toast", price: "₦5,000" },
-      { name: "Pancake", price: "₦5,000" },
-      { name: "Waffles", price: "₦5,500" },
-      { name: "French fries", price: "₦6,000" },
-      { name: "Egg sauce sandwich", price: "₦8,000" },
-      { name: "Chicken mayo sandwich", price: "₦8,000" },
-      { name: "Crispy yam and egg sauce", price: "₦9,000" },
-      { name: "Heaven & Eve tapioca", price: "₦9,000" },
-      { name: "Bean cake & pap, yamarita and pastries" },
-    ],
-  },
-  {
-    name: "Mains & pasta",
-    items: [
-      { name: "Heaven & Eve noodles", price: "₦6,000" },
-      { name: "Big crispy chicken", price: "₦8,000" },
-      { name: "Creamy pasta", price: "₦11,000" },
-      { name: "Stir fry pasta & chicken", price: "₦13,000" },
-      { name: "Jambalaya pasta", price: "₦13,000" },
-      { name: "Stir fry pasta & turkey", price: "₦15,000" },
-      { name: "Pomodoro seafood", price: "₦19,000" },
-    ],
-  },
-];
+import { MENU_CATEGORIES } from "@/lib/menu";
 
 export function MenuPreview() {
   return (
@@ -101,7 +62,7 @@ export function MenuPreview() {
                     {category.name}
                   </h3>
                   <ul className="space-y-3">
-                    {category.items.map((item) => (
+                    {category.items.slice(0, 3).map((item) => (
                       <li
                         key={item.name}
                         className="flex items-start justify-between gap-3 text-sm"
@@ -122,6 +83,18 @@ export function MenuPreview() {
             ))}
           </Stagger>
 
+          <div className="flex justify-center border-t hairline px-6 py-6 md:px-9">
+            <Link
+              href="/menu"
+              className="group inline-flex items-center gap-3 rounded-full border border-espresso bg-espresso px-6 py-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-transparent hover:text-espresso"
+            >
+              View more
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
