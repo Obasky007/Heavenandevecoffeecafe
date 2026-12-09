@@ -6,19 +6,43 @@ import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
 const MENU_CATEGORIES = [
   {
-    name: "Coffee & espresso",
-    description: "A coffee break, made just the way you like it.",
-    category: "From the coffee bar",
+    name: "Coffee & drinks",
+    items: [
+      { name: "Latte", price: "₦6,000" },
+      { name: "Ice Chocolate", price: "₦6,500" },
+      { name: "Chapman Drink", price: "₦6,500" },
+      { name: "Iced Matcha Latte", price: "₦10,000" },
+      { name: "Oreo Milkshake", price: "₦10,000" },
+      { name: "Strawberry Milkshake", price: "₦10,000" },
+      { name: "Heaven & Eve Espresso Affogato", price: "₦16,000" },
+      { name: "Chemex brew, iced coffee, flavoured teas, juices & smoothies" },
+    ],
   },
   {
-    name: "Food & café favourites",
-    description: "Something lovely to enjoy around the table.",
-    category: "For the appetite",
+    name: "Breakfast & light bites",
+    items: [
+      { name: "Butter toast / bread toast", price: "₦5,000" },
+      { name: "Pancake", price: "₦5,000" },
+      { name: "Waffles", price: "₦5,500" },
+      { name: "French fries", price: "₦6,000" },
+      { name: "Egg sauce sandwich", price: "₦8,000" },
+      { name: "Chicken mayo sandwich", price: "₦8,000" },
+      { name: "Crispy yam and egg sauce", price: "₦9,000" },
+      { name: "Heaven & Eve tapioca", price: "₦9,000" },
+      { name: "Bean cake & pap, yamarita and pastries" },
+    ],
   },
   {
-    name: "Bakes & sweet treats",
-    description: "A little something to go with your coffee.",
-    category: "For the sweet tooth",
+    name: "Mains & pasta",
+    items: [
+      { name: "Heaven & Eve noodles", price: "₦6,000" },
+      { name: "Big crispy chicken", price: "₦8,000" },
+      { name: "Creamy pasta", price: "₦11,000" },
+      { name: "Stir fry pasta & chicken", price: "₦13,000" },
+      { name: "Jambalaya pasta", price: "₦13,000" },
+      { name: "Stir fry pasta & turkey", price: "₦15,000" },
+      { name: "Pomodoro seafood", price: "₦19,000" },
+    ],
   },
 ];
 
@@ -71,21 +95,30 @@ export function MenuPreview() {
             </span>
           </div>
 
-          <Stagger className="grid grid-cols-1 gap-x-10 px-6 md:grid-cols-2 md:px-9">
-            {MENU_CATEGORIES.map((item) => (
-              <StaggerItem key={item.name}>
-                <article className="group flex h-full items-start justify-between gap-5 border-b hairline py-5 transition-colors duration-200 hover:bg-paper/60 md:py-6">
-                  <div className="min-w-0">
-                    <p className="mb-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-mocha">
-                      {item.category}
-                    </p>
-                    <h3 className="font-serif text-lg leading-tight text-espresso md:text-xl">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1.5 max-w-sm text-xs font-light leading-relaxed text-espresso/65 md:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
+          <Stagger className="grid grid-cols-1 gap-6 px-6 py-6 md:grid-cols-2 md:px-9 lg:grid-cols-3">
+            {MENU_CATEGORIES.map((category) => (
+              <StaggerItem key={category.name}>
+                <article className="h-full rounded-2xl border hairline bg-bone/70 p-5 md:p-6">
+                  <h3 className="mb-4 border-b hairline pb-3 font-serif text-xl text-espresso md:text-2xl">
+                    {category.name}
+                  </h3>
+                  <ul className="space-y-3">
+                    {category.items.map((item) => (
+                      <li
+                        key={item.name}
+                        className="flex items-start justify-between gap-3 text-sm"
+                      >
+                        <span className="font-light leading-relaxed text-espresso/80">
+                          {item.name}
+                        </span>
+                        {item.price && (
+                          <span className="shrink-0 text-xs font-medium text-coffee">
+                            {item.price}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               </StaggerItem>
             ))}
@@ -93,7 +126,8 @@ export function MenuPreview() {
 
           <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <p className="max-w-2xl text-xs font-light leading-relaxed text-mocha">
-              For today&rsquo;s menu and prices, reach out to us on Instagram.
+              Menu availability and prices may change. Check with us for the
+              latest selection.
             </p>
             <a
               href={site.social.instagram}
