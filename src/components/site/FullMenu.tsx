@@ -5,7 +5,6 @@ import { useState } from "react";
 import { IMG } from "@/lib/images";
 import { MENU_CATEGORIES } from "@/lib/menu";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import { Navigation } from "./Navigation";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,13 +16,6 @@ export function FullMenu() {
     name: string;
   } | null>(null);
 
-  const menuLinks = [
-    { label: "Home", href: "/#top" },
-    { label: "Menu", href: "/menu" },
-    { label: "Our Space", href: "/#space" },
-    { label: "Visit", href: "/#visit" },
-  ];
-
   return (
     <motion.main
       initial={prefersReducedMotion ? false : { opacity: 0 }}
@@ -31,14 +23,6 @@ export function FullMenu() {
       transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: EASE }}
       className="menu-ambient min-h-screen overflow-x-clip bg-paper text-espresso grain"
     >
-      <Navigation
-        revealed
-        tone="light"
-        links={menuLinks}
-        homeHref="/"
-        visitHref="/#visit"
-      />
-
       <section className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 md:pb-28 lg:px-12 lg:pt-32">
         <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-8">
@@ -60,21 +44,6 @@ export function FullMenu() {
             </p>
           </Reveal>
         </div>
-
-        <nav
-          aria-label="Menu categories"
-          className="mt-10 flex gap-2 overflow-x-auto border-y hairline py-3 sm:mt-14"
-        >
-          {MENU_CATEGORIES.map((category, index) => (
-            <a
-              key={category.name}
-              href={`#menu-category-${index}`}
-              className="shrink-0 rounded-full border border-clay/20 px-4 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-espresso/75 transition-colors hover:border-clay/50 hover:bg-clay/10 hover:text-espresso"
-            >
-              {category.name}
-            </a>
-          ))}
-        </nav>
 
         <motion.div
           initial={
@@ -109,6 +78,23 @@ export function FullMenu() {
         </motion.div>
       </section>
 
+      <nav
+        aria-label="Menu categories"
+        className="sticky top-0 z-30 border-y hairline bg-paper/95 backdrop-blur-md"
+      >
+        <div className="no-scrollbar flex min-h-14 w-full items-center gap-2 overflow-x-auto px-5 sm:justify-center sm:px-8 lg:px-12">
+          {MENU_CATEGORIES.map((category, index) => (
+            <a
+              key={category.name}
+              href={`#menu-category-${index}`}
+              className="shrink-0 border-b-2 border-transparent px-3 py-4 text-[0.62rem] uppercase tracking-[0.16em] text-espresso/75 transition-colors hover:border-clay hover:text-espresso focus-visible:border-clay focus-visible:text-espresso"
+            >
+              {category.name}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {MENU_CATEGORIES.map((category, index) => {
           const activePreview =
@@ -124,7 +110,7 @@ export function FullMenu() {
                 duration: prefersReducedMotion ? 0 : 0.7,
                 ease: EASE,
               }}
-              className="border-t hairline py-16 sm:py-20 md:py-28"
+              className="scroll-mt-20 border-t hairline py-16 sm:py-20 md:py-28"
               aria-labelledby={`menu-category-${index}`}
             >
             <div className="grid grid-cols-1 items-center gap-9 md:gap-12 lg:grid-cols-12 lg:gap-16">

@@ -6,6 +6,8 @@ import {
   MessageCircle,
   Instagram,
   ArrowUpRight,
+  Phone,
+  Mail,
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal } from "./Reveal";
@@ -49,10 +51,25 @@ export function Visit() {
           </Reveal>
         </div>
 
-        {/* Body grid */}
-        <div className="grid grid-cols-12 gap-y-12 md:gap-x-6 lg:gap-x-8">
+        {/* Map */}
+        <Reveal
+          delay={0.1}
+          className="mb-12 overflow-hidden rounded-[1.25rem] border hairline-light bg-bark/40 md:mb-16"
+        >
+          <iframe
+            src={mapEmbedUrl}
+            title="Google Maps showing Heaven & Eve Coffee Café in Lagos"
+            className="h-72 w-full border-0 md:h-96"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </Reveal>
+
+        {/* Location and hours */}
+        <div className="grid grid-cols-12 gap-y-12 md:gap-x-8">
           {/* Location card */}
-          <Reveal className="col-span-12 md:col-span-4">
+          <Reveal className="col-span-12 md:col-span-6">
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
                 <MapPin
@@ -96,7 +113,7 @@ export function Visit() {
           {/* Hours card */}
           <Reveal
             delay={0.1}
-            className="col-span-12 md:col-span-4"
+            className="col-span-12 md:col-span-6"
           >
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
@@ -140,93 +157,66 @@ export function Visit() {
             </div>
           </Reveal>
 
-          {/* Contact card */}
-          <Reveal
-            delay={0.2}
-            className="col-span-12 md:col-span-4"
-          >
-            <div className="border-t hairline-light pt-6">
-              <div className="group flex items-start gap-4 mb-6">
-                <MessageCircle
-                  className="w-8 h-8 rounded-full border border-clay/30 bg-clay/10 p-1.5 text-clay mt-0.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-[0.65rem] tracking-[0.28em] uppercase text-latte/70 mb-3">
-                    Contact
-                  </p>
-                  <div className="mb-5 flex flex-col gap-2">
-                    <a
-                      href={site.social.instagram}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 text-sm text-bone/85 hover:text-bone"
-                    >
-                      <Instagram className="h-4 w-4" aria-hidden="true" />
-                      Instagram
-                    </a>
-                    <a
-                      href={site.social.x}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 text-sm text-bone/85 hover:text-bone"
-                    >
-                      <XBrandIcon className="h-4 w-4" />
-                      X
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
 
-        {/* CTA strip */}
-        <Reveal
-          delay={0.1}
-          className="mt-12 md:mt-16 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 md:gap-6 pt-10 border-t hairline-light"
-        >
-          <MagneticCTA
-            href={site.maps.directions}
-            variant="solid"
-            cursorLabel="MAP"
-            className="!bg-bone !text-espresso !border-bone hover:!bg-transparent hover:!text-bone"
-          >
-            Get Directions
-          </MagneticCTA>
-          <MagneticCTA
-            href={site.contact.whatsapp ? `https://wa.me/${site.contact.whatsapp}` : site.social.instagram}
-            variant="outline"
-            cursorLabel={site.contact.whatsapp ? "CHAT" : "IG"}
-            className="!text-bone !border-bone/40 hover:!bg-bone hover:!text-espresso"
-          >
-            <MessageCircle
-              className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            {site.contact.whatsapp ? "WhatsApp Us" : "Message us on Instagram"}
-          </MagneticCTA>
-          <span className="text-bone/45 text-xs font-light leading-relaxed sm:ml-auto max-w-xs">
-            For private bookings, group visits, or questions before you come,
-            message us on Instagram.
-          </span>
-        </Reveal>
-
-        {/* Interactive Google Maps embed */}
+        {/* Contact options */}
         <Reveal
           delay={0.15}
-          className="mt-12 md:mt-16 overflow-hidden rounded-[1.25rem] border hairline-light bg-bark/40"
+          className="mt-12 flex flex-wrap items-center gap-3 border-t hairline-light pt-8 md:mt-16 md:gap-4"
         >
-          <iframe
-            src={mapEmbedUrl}
-            title="Google Maps showing Heaven & Eve Coffee Café in Lagos"
-            className="h-72 w-full border-0 md:h-96"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+          <a
+            href={`https://wa.me/${site.contact.whatsapp}`}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-editorial !bg-bone !text-espresso !border-bone hover:!bg-transparent hover:!text-bone"
+            data-cursor="cta"
+            data-cursor-label="CHAT"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            WhatsApp
+          </a>
+          <a
+            href={`tel:+${site.contact.phone}`}
+            className="btn-editorial btn-editorial-outline !text-bone !border-bone/40 hover:!bg-bone hover:!text-espresso"
+            data-cursor="cta"
+            data-cursor-label="CALL"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            Call
+          </a>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-editorial btn-editorial-outline !text-bone !border-bone/40 hover:!bg-bone hover:!text-espresso"
+            data-cursor="cta"
+            data-cursor-label="EMAIL"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            Gmail
+          </a>
+          <a
+            href={site.social.x}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-editorial btn-editorial-outline !text-bone !border-bone/40 hover:!bg-bone hover:!text-espresso"
+            data-cursor="cta"
+            data-cursor-label="X"
+          >
+            <XBrandIcon className="h-4 w-4" />
+            X
+          </a>
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-editorial btn-editorial-outline !text-bone !border-bone/40 hover:!bg-bone hover:!text-espresso"
+            data-cursor="cta"
+            data-cursor-label="IG"
+          >
+            <Instagram className="h-4 w-4" aria-hidden="true" />
+            Instagram
+          </a>
         </Reveal>
       </div>
     </section>

@@ -157,7 +157,7 @@ function SignatureRow({ sig, index }: { sig: Sig; index: number }) {
             {sig.copy}
           </p>
           <a
-            href="#menu"
+            href="/menu"
             className="link-underline inline-block mt-8 text-[0.72rem] tracking-[0.2em] uppercase text-bone"
           >
             See on the menu

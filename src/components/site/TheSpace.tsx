@@ -72,7 +72,7 @@ export function TheSpace() {
         </div>
       </div>
 
-      {/* Horizontal scrolling detail strip — candid moments from the space */}
+      {/* Automatically scrolling detail strip — candid moments from the space */}
       <div className="py-16 md:py-24 overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 mb-8 md:mb-10">
           <Reveal>
@@ -82,30 +82,40 @@ export function TheSpace() {
                 counter, the corners.
               </p>
               <span className="text-[0.62rem] tracking-[0.2em] uppercase text-latte/60 flex-shrink-0">
-                Swipe or scroll →
+                Little moments, on repeat
               </span>
             </div>
           </Reveal>
         </div>
-        <div className="relative">
+        <div
+          className="space-marquee relative"
+          role="region"
+          aria-label="Automatically scrolling café photo gallery"
+          tabIndex={0}
+        >
           <div
-            className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:gap-4 sm:px-8 lg:px-12"
-            role="region"
-            aria-label="Café photo gallery"
-            tabIndex={0}
+            className="space-marquee-track flex w-max"
           >
-            {STRIP.map((s, i) => (
+            {[false, true].map((duplicate) => (
               <div
-                key={i}
-                className="img-hover relative h-[200px] w-[280px] flex-shrink-0 snap-start bg-bark md:h-[260px] md:w-[360px]"
+                key={String(duplicate)}
+                className="flex shrink-0 gap-3 pr-3 md:gap-4 md:pr-4"
+                aria-hidden={duplicate}
               >
-                <img
-                  src={s.img}
-                  alt={s.alt}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  data-cursor="image"
-                />
+                {STRIP.map((s, i) => (
+                  <div
+                    key={`${duplicate}-${i}`}
+                    className="img-hover relative h-[200px] w-[280px] flex-shrink-0 bg-bark md:h-[260px] md:w-[360px]"
+                  >
+                    <img
+                      src={s.img}
+                      alt={duplicate ? "" : s.alt}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      data-cursor="image"
+                    />
+                  </div>
+                ))}
               </div>
             ))}
           </div>

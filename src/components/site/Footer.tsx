@@ -8,7 +8,7 @@ import { XBrandIcon } from "./XBrandIcon";
 
 const NAV = [
   { label: "Home", href: "#top" },
-  { label: "Menu", href: "#menu" },
+  { label: "Menu", href: "/menu" },
   { label: "Our Space", href: "#space" },
   { label: "Visit", href: "#visit" },
 ];

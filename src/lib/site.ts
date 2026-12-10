@@ -26,7 +26,8 @@ export const site = {
     { day: "Sunday", time: "12:00 PM — 11:00 PM" },
   ],
   contact: {
-    whatsapp: "", // To be supplied by Heaven & Eve team
+    whatsapp: "2347033637329",
+    phone: "2347033637329",
     email: "", // To be supplied by Heaven & Eve team
   },
   social: {

@@ -23,6 +23,21 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
     }
   }, [prefersReducedMotion]);
 
+  useEffect(() => {
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentOverflow = document.documentElement.style.overflow;
+
+    if (!revealed) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    }
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentOverflow;
+    };
+  }, [revealed]);
+
   function revealHero() {
     setRevealed(true);
   }
@@ -178,7 +193,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mt-9">
-                <MagneticCTA href="#menu" variant="solid" cursorLabel="MENU">
+                <MagneticCTA href="/menu" variant="solid" cursorLabel="MENU">
                   Explore Menu
                 </MagneticCTA>
                 <MagneticCTA href="#visit" variant="outline" cursorLabel="GO">
