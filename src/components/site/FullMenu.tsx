@@ -2,11 +2,10 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { IMG } from "@/lib/images";
 import { MENU_CATEGORIES } from "@/lib/menu";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
+import { Navigation } from "./Navigation";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,6 +17,13 @@ export function FullMenu() {
     name: string;
   } | null>(null);
 
+  const menuLinks = [
+    { label: "Home", href: "/#top" },
+    { label: "Menu", href: "/menu" },
+    { label: "Our Space", href: "/#space" },
+    { label: "Visit", href: "/#visit" },
+  ];
+
   return (
     <motion.main
       initial={prefersReducedMotion ? false : { opacity: 0 }}
@@ -25,23 +31,13 @@ export function FullMenu() {
       transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: EASE }}
       className="menu-ambient min-h-screen overflow-x-clip bg-paper text-espresso grain"
     >
-      <header className="sticky top-0 z-50 border-b hairline bg-paper/95 shadow-[0_8px_30px_-24px_rgba(26,18,12,0.45)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-espresso transition-colors hover:text-clay sm:text-xs"
-          >
-            <ArrowLeft
-              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1"
-              aria-hidden="true"
-            />
-            Back to homepage
-          </Link>
-          <span className="hidden font-serif text-sm tracking-[0.12em] text-mocha sm:block">
-            HEAVEN &amp; EVE
-          </span>
-        </div>
-      </header>
+      <Navigation
+        revealed
+        tone="light"
+        links={menuLinks}
+        homeHref="/"
+        visitHref="/#visit"
+      />
 
       <section className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 md:pb-28 lg:px-12 lg:pt-32">
         <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-8">
@@ -64,6 +60,21 @@ export function FullMenu() {
             </p>
           </Reveal>
         </div>
+
+        <nav
+          aria-label="Menu categories"
+          className="mt-10 flex gap-2 overflow-x-auto border-y hairline py-3 sm:mt-14"
+        >
+          {MENU_CATEGORIES.map((category, index) => (
+            <a
+              key={category.name}
+              href={`#menu-category-${index}`}
+              className="shrink-0 rounded-full border border-clay/20 px-4 py-2 text-[0.62rem] uppercase tracking-[0.16em] text-espresso/75 transition-colors hover:border-clay/50 hover:bg-clay/10 hover:text-espresso"
+            >
+              {category.name}
+            </a>
+          ))}
+        </nav>
 
         <motion.div
           initial={
