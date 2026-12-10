@@ -13,26 +13,11 @@ const LINKS = [
   { label: "Visit", href: "#visit" },
 ];
 
-type NavigationProps = {
-  revealed?: boolean;
-  tone?: "overlay" | "light";
-  links?: typeof LINKS;
-  homeHref?: string;
-  visitHref?: string;
-};
-
-export function Navigation({
-  revealed = true,
-  tone = "overlay",
-  links = LINKS,
-  homeHref = "#top",
-  visitHref = "#visit",
-}: NavigationProps) {
+export function Navigation({ revealed = true }: { revealed?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const isLight = tone === "light";
 
   useEffect(() => {
     function onScroll() {
@@ -93,7 +78,7 @@ export function Navigation({
         aria-hidden={!revealed}
         inert={!revealed}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled || isLight
+          scrolled
             ? "bg-bone/92 backdrop-blur-md border-b hairline"
             : "bg-transparent border-b border-transparent"
         } ${revealed ? "" : "pointer-events-none"}`}
@@ -106,9 +91,9 @@ export function Navigation({
           >
             {/* Logo */}
             <a
-              href={homeHref}
+              href="#top"
               className={`inline-flex shrink-0 items-center gap-3 transition-colors ${
-                scrolled || isLight ? "text-espresso" : "text-bone"
+                scrolled ? "text-espresso" : "text-bone"
               }`}
               aria-label="Heaven & Eve — home"
             >
@@ -126,7 +111,7 @@ export function Navigation({
                 </span>
                 <span
                   className={`mt-1.5 text-[0.55rem] uppercase tracking-[0.24em] ${
-                    scrolled || isLight ? "text-mocha" : "text-bone/75"
+                    scrolled ? "text-mocha" : "text-bone/75"
                   }`}
                 >
                   Coffee Café
@@ -136,12 +121,12 @@ export function Navigation({
 
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-10">
-              {links.map((l) => (
+              {LINKS.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   className={`link-underline text-[0.78rem] tracking-[0.18em] uppercase transition-colors ${
-                    scrolled || isLight
+                    scrolled
                       ? "text-espresso/80 hover:text-espresso"
                       : "text-bone/85 hover:text-bone"
                   }`}
@@ -153,7 +138,7 @@ export function Navigation({
 
             {/* Desktop CTA */}
             <div className="hidden lg:block">
-              <MagneticCTA href={visitHref} variant="solid" cursorLabel="GO">
+              <MagneticCTA href="#visit" variant="solid" cursorLabel="GO">
                 Visit Us
               </MagneticCTA>
             </div>
@@ -162,7 +147,7 @@ export function Navigation({
             <button
               ref={menuButtonRef}
               className={`lg:hidden group relative p-2 -mr-2 transition-transform duration-300 hover:scale-105 ${
-                scrolled || isLight ? "text-espresso" : "text-bone"
+                scrolled ? "text-espresso" : "text-bone"
               }`}
               onClick={() => setOpen(true)}
               aria-label="Open menu"
@@ -197,7 +182,7 @@ export function Navigation({
           >
             <div className="flex items-center justify-between h-20 px-5">
               <a
-                href={homeHref}
+                href="#top"
                 aria-label="Heaven & Eve — home"
                 className="flex items-center gap-3 text-espresso"
                 onClick={() => setOpen(false)}
@@ -237,7 +222,7 @@ export function Navigation({
             </div>
 
             <nav className="flex flex-col px-5 pt-10">
-              {links.map((l, i) => (
+              {LINKS.map((l, i) => (
                 <motion.a
                   key={l.href}
                   href={l.href}
@@ -266,7 +251,7 @@ export function Navigation({
               transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <a
-                href={visitHref}
+                href="#visit"
                 onClick={() => setOpen(false)}
                 className="btn-editorial w-full justify-center"
                 data-cursor="cta"

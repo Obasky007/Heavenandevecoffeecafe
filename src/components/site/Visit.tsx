@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal } from "./Reveal";
-import { MagneticCTA } from "./Magnetic";
 import { XBrandIcon } from "./XBrandIcon";
 
 export function Visit() {
@@ -111,10 +110,7 @@ export function Visit() {
           </Reveal>
 
           {/* Hours card */}
-          <Reveal
-            delay={0.1}
-            className="col-span-12 md:col-span-6"
-          >
+          <Reveal delay={0.1} className="col-span-12 md:col-span-6">
             <div className="border-t hairline-light pt-6">
               <div className="group flex items-start gap-4 mb-6">
                 <Clock
@@ -156,7 +152,6 @@ export function Visit() {
               </div>
             </div>
           </Reveal>
-
         </div>
 
         {/* Contact options */}

@@ -93,9 +93,7 @@ export function TheSpace() {
           aria-label="Automatically scrolling café photo gallery"
           tabIndex={0}
         >
-          <div
-            className="space-marquee-track flex w-max"
-          >
+          <div className="space-marquee-track flex w-max">
             {[false, true].map((duplicate) => (
               <div
                 key={String(duplicate)}
