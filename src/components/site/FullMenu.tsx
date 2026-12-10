@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { IMG } from "@/lib/images";
 import { MENU_CATEGORIES } from "@/lib/menu";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
@@ -23,6 +25,33 @@ export function FullMenu() {
       transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: EASE }}
       className="menu-ambient min-h-screen overflow-x-clip bg-paper text-espresso grain"
     >
+      <nav
+        aria-label="Full menu navigation"
+        className="sticky top-0 z-30 border-b hairline bg-paper/95 backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-5 sm:px-8 lg:px-12">
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-2 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-espresso transition-colors hover:text-clay focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay sm:text-xs"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Home</span>
+          </Link>
+          <span className="h-6 w-px shrink-0 bg-espresso/15" aria-hidden="true" />
+          <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+            {MENU_CATEGORIES.map((category, index) => (
+              <a
+                key={category.name}
+                href={`#menu-category-${index}`}
+                className="shrink-0 rounded-full px-3 py-2 text-[0.6rem] uppercase tracking-[0.12em] text-espresso/70 transition-colors hover:bg-clay/10 hover:text-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clay sm:text-[0.65rem]"
+              >
+                {category.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
       <section className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 md:pb-28 lg:px-12 lg:pt-32">
         <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-8">
@@ -77,23 +106,6 @@ export function FullMenu() {
           </div>
         </motion.div>
       </section>
-
-      <nav
-        aria-label="Menu categories"
-        className="sticky top-0 z-30 border-y hairline bg-paper/95 backdrop-blur-md"
-      >
-        <div className="no-scrollbar flex min-h-14 w-full items-center gap-2 overflow-x-auto px-5 sm:justify-center sm:px-8 lg:px-12">
-          {MENU_CATEGORIES.map((category, index) => (
-            <a
-              key={category.name}
-              href={`#menu-category-${index}`}
-              className="shrink-0 border-b-2 border-transparent px-3 py-4 text-[0.62rem] uppercase tracking-[0.16em] text-espresso/75 transition-colors hover:border-clay hover:text-espresso focus-visible:border-clay focus-visible:text-espresso"
-            >
-              {category.name}
-            </a>
-          ))}
-        </div>
-      </nav>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {MENU_CATEGORIES.map((category, index) => {
