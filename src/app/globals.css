@@ -287,8 +287,10 @@ button:focus-visible,
 .btn-editorial {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
   border-radius: 9999px;
   border: 1px solid #1a120c;
   background: #1a120c;
@@ -338,6 +340,28 @@ button:focus-visible,
 /* Hide native scrollbar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.menu-ambient {
+  position: relative;
+  isolation: isolate;
+}
+.menu-ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 18% 20%, rgba(201, 183, 156, 0.28), transparent 44%),
+    radial-gradient(ellipse at 82% 62%, rgba(184, 92, 59, 0.1), transparent 42%);
+  background-size: 150% 150%;
+  background-position: 0% 50%;
+  animation: menuGlowDrift 28s ease-in-out infinite alternate;
+}
+@keyframes menuGlowDrift {
+  to { background-position: 100% 50%; }
+}
+
 /* trigger */
 
 @media (prefers-reduced-motion: reduce) {

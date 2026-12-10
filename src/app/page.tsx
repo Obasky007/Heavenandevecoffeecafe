@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Cursor } from "@/components/site/Cursor";
 import { Navigation } from "@/components/site/Navigation";
 import { Hero } from "@/components/site/Hero";
 import { BrandIntro } from "@/components/site/BrandIntro";
@@ -33,7 +32,6 @@ export default function Home() {
           __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Cursor />
       <Navigation revealed={heroRevealed} />
       <Hero onReveal={() => setHeroRevealed(true)} />
       <BrandIntro />

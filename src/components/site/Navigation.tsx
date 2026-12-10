@@ -255,6 +255,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
                 onClick={() => setOpen(false)}
                 className="btn-editorial w-full justify-center"
                 data-cursor="cta"
+                data-cursor-label="GO"
               >
                 Visit Heaven & Eve
               </a>

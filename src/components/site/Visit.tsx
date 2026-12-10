@@ -217,7 +217,7 @@ export function Visit() {
         {/* Interactive Google Maps embed */}
         <Reveal
           delay={0.15}
-          className="mt-12 md:mt-16 overflow-hidden rounded-xl border hairline-light bg-bark/40"
+          className="mt-12 md:mt-16 overflow-hidden rounded-[1.25rem] border hairline-light bg-bark/40"
         >
           <iframe
             src={mapEmbedUrl}

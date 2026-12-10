@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { IMG } from "@/lib/images";
@@ -11,10 +12,20 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function FullMenu() {
   const prefersReducedMotion = useReducedMotion();
+  const [preview, setPreview] = useState<{
+    category: string;
+    image: string;
+    name: string;
+  } | null>(null);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-bone text-espresso">
-      <header className="relative z-10 border-b hairline bg-bone/90 backdrop-blur-md">
+    <motion.main
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: EASE }}
+      className="menu-ambient min-h-screen overflow-x-clip bg-paper text-espresso grain"
+    >
+      <header className="sticky top-0 z-50 border-b hairline bg-paper/95 shadow-[0_8px_30px_-24px_rgba(26,18,12,0.45)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
@@ -66,7 +77,8 @@ export function FullMenu() {
             delay: prefersReducedMotion ? 0 : 0.2,
             ease: EASE,
           }}
-          className="relative mt-14 h-[42svh] min-h-[280px] max-h-[560px] overflow-hidden rounded-2xl bg-bark sm:mt-20 sm:rounded-3xl md:h-[54svh]"
+          className="relative mt-14 h-[42svh] min-h-[280px] max-h-[560px] overflow-hidden rounded-[1.25rem] bg-bark sm:mt-20 md:h-[54svh]"
+          data-cursor="image"
         >
           <motion.img
             src={IMG.hero}
@@ -87,12 +99,23 @@ export function FullMenu() {
       </section>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {MENU_CATEGORIES.map((category, index) => (
-          <section
-            key={category.name}
-            className="border-t hairline py-16 sm:py-20 md:py-28"
-            aria-labelledby={`menu-category-${index}`}
-          >
+        {MENU_CATEGORIES.map((category, index) => {
+          const activePreview =
+            preview?.category === category.name ? preview : null;
+
+          return (
+            <motion.section
+              key={category.name}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.7,
+                ease: EASE,
+              }}
+              className="border-t hairline py-16 sm:py-20 md:py-28"
+              aria-labelledby={`menu-category-${index}`}
+            >
             <div className="grid grid-cols-1 items-center gap-9 md:gap-12 lg:grid-cols-12 lg:gap-16">
               <motion.figure
                 initial={
@@ -114,20 +137,35 @@ export function FullMenu() {
                   duration: prefersReducedMotion ? 0 : 1.15,
                   ease: EASE,
                 }}
-                className={`group relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper sm:rounded-3xl md:aspect-[5/4] lg:col-span-5 lg:aspect-[4/5] ${
+                className={`group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-paper md:aspect-[5/4] lg:col-span-5 lg:aspect-[4/5] ${
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
+                data-cursor="image"
               >
                 <motion.img
-                  src={category.image}
+                  key={activePreview?.image ?? category.image}
+                  src={activePreview?.image ?? category.image}
                   alt={category.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: EASE }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso/55 via-transparent to-transparent" />
-                <figcaption className="absolute bottom-5 left-5 text-[0.62rem] uppercase tracking-[0.22em] text-bone sm:bottom-7 sm:left-7">
-                  0{index + 1} <span className="mx-2 text-bone/50">/</span>{" "}
-                  {category.eyebrow}
+                <figcaption className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7">
+                  <span className="block text-[0.62rem] uppercase tracking-[0.22em] text-bone/75">
+                    0{index + 1} <span className="mx-2 text-bone/50">/</span>{" "}
+                    {category.eyebrow}
+                  </span>
+                  <motion.span
+                    key={activePreview?.name ?? category.name}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-2 block max-w-[18ch] font-serif text-xl leading-tight text-bone sm:text-2xl"
+                  >
+                    {activePreview?.name ?? category.name}
+                  </motion.span>
                 </figcaption>
               </motion.figure>
 
@@ -149,27 +187,69 @@ export function FullMenu() {
                   </p>
                 </Reveal>
 
-                <Stagger className="mt-8 border-t hairline sm:mt-10">
+                <Stagger className="mt-8 overflow-hidden rounded-[1.25rem] border hairline bg-bone/55 px-3 py-1 sm:mt-10 sm:px-5">
                   {category.items.map((item) => (
                     <StaggerItem key={item.name}>
-                      <div className="flex items-baseline gap-3 border-b hairline py-4 sm:py-[1.15rem]">
-                        <span className="text-sm font-light leading-relaxed text-espresso sm:text-base">
+                      <button
+                        type="button"
+                        aria-label={`Preview ${item.name}`}
+                        aria-pressed={
+                          preview?.category === category.name &&
+                          preview.name === item.name
+                        }
+                        onMouseEnter={() => {
+                          setPreview({
+                            category: category.name,
+                            image: item.image ?? category.image,
+                            name: item.name,
+                          });
+                        }}
+                        onClick={() => {
+                          setPreview({
+                            category: category.name,
+                            image: item.image ?? category.image,
+                            name: item.name,
+                          });
+                        }}
+                        onMouseLeave={() => {
+                          setPreview((active) =>
+                            active?.category === category.name ? null : active,
+                          );
+                        }}
+                        onFocus={() => {
+                          setPreview({
+                            category: category.name,
+                            image: item.image ?? category.image,
+                            name: item.name,
+                          });
+                        }}
+                        onBlur={() => {
+                          setPreview((active) =>
+                            active?.category === category.name ? null : active,
+                          );
+                        }}
+                        data-cursor="image"
+                        className="group/menu-item relative flex w-full items-baseline gap-3 border-b hairline bg-transparent px-2 py-4 text-left transition-all duration-300 last:border-b-0 hover:-translate-y-0.5 hover:bg-bone/85 hover:px-4 hover:shadow-[0_10px_24px_-20px_rgba(26,18,12,0.55)] focus-visible:bg-bone/85 focus-visible:px-4 sm:py-[1.15rem]"
+                      >
+                        <span className="relative text-sm font-light leading-relaxed text-espresso transition-colors duration-300 group-hover/menu-item:text-clay sm:text-base">
+                          <span className="absolute -left-2 top-1/2 h-px w-0 -translate-y-1/2 bg-clay transition-all duration-300 group-hover/menu-item:-left-3 group-hover/menu-item:w-2" />
                           {item.name}
                         </span>
                         <span className="min-w-3 flex-1 border-b border-dotted border-espresso/20" />
                         {item.price && (
-                          <span className="shrink-0 font-serif text-sm tabular-nums text-coffee sm:text-base">
+                          <span className="shrink-0 rounded-full border border-transparent px-1.5 font-serif text-sm tabular-nums text-coffee transition-all duration-300 group-hover/menu-item:border-clay/20 group-hover/menu-item:bg-clay/10 group-hover/menu-item:px-3 group-hover/menu-item:text-clay sm:text-base">
                             {item.price}
                           </span>
                         )}
-                      </div>
+                      </button>
                     </StaggerItem>
                   ))}
                 </Stagger>
               </div>
             </div>
-          </section>
-        ))}
+            </motion.section>
+          );
+        })}
       </div>
 
       <footer className="border-t hairline bg-paper/50 py-8">
@@ -180,6 +260,6 @@ export function FullMenu() {
           <span>Ketu · Alapere · Lagos</span>
         </div>
       </footer>
-    </main>
+    </motion.main>
   );
 }

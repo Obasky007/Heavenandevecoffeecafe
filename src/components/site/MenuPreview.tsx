@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { MENU_CATEGORIES } from "@/lib/menu";
+import { MagneticCTA } from "./Magnetic";
 
 export function MenuPreview() {
   return (
@@ -39,7 +38,7 @@ export function MenuPreview() {
           </Reveal>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border hairline bg-paper/50">
+        <div className="overflow-hidden rounded-[1.25rem] border hairline bg-paper/50">
           <div className="flex flex-col gap-3 border-b hairline px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-9">
             <div>
               <p className="text-[0.65rem] uppercase tracking-[0.25em] text-mocha">
@@ -57,7 +56,7 @@ export function MenuPreview() {
           <Stagger className="grid grid-cols-1 gap-6 px-6 py-6 md:grid-cols-2 md:px-9 lg:grid-cols-3">
             {MENU_CATEGORIES.map((category) => (
               <StaggerItem key={category.name}>
-                <article className="h-full rounded-2xl border hairline bg-bone/70 p-5 md:p-6">
+                <article className="h-full rounded-[1.25rem] border hairline bg-bone/70 p-5 md:p-6">
                   <h3 className="mb-4 border-b hairline pb-3 font-serif text-xl text-espresso md:text-2xl">
                     {category.name}
                   </h3>
@@ -84,16 +83,13 @@ export function MenuPreview() {
           </Stagger>
 
           <div className="flex justify-center border-t hairline px-6 py-6 md:px-9">
-            <Link
+            <MagneticCTA
               href="/menu"
-              className="group inline-flex items-center gap-3 rounded-full border border-espresso bg-espresso px-6 py-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-transparent hover:text-espresso"
+              variant="solid"
+              cursorLabel="VIEW"
             >
               View more
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            </MagneticCTA>
           </div>
         </div>
       </div>

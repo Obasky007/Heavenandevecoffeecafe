@@ -32,7 +32,7 @@ export function TheSpace() {
       </div>
 
       {/* Full-bleed image moment with overlaid headline */}
-      <div className="relative mx-4 h-[70svh] min-h-[460px] overflow-hidden rounded-[1.75rem] sm:mx-8 md:mx-10 md:h-[88svh]">
+      <div className="relative mx-4 h-[70svh] min-h-[460px] overflow-hidden rounded-[1.25rem] sm:mx-8 md:mx-10 md:h-[88svh]">
         <div className="absolute inset-0">
           <img
             src={IMG.spaceFull}

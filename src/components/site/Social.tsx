@@ -58,7 +58,7 @@ export function Social() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={`Visit ${name} profile ${handle}`}
-                className="group flex h-full items-center gap-5 rounded-2xl border hairline bg-paper/50 p-5 transition-colors duration-300 hover:bg-paper md:p-7"
+                className="group flex h-full items-center gap-5 rounded-[1.25rem] border hairline bg-paper/50 p-5 transition-colors duration-300 hover:bg-paper md:p-7"
               >
                 <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border border-clay/25 bg-clay/10 text-clay transition-transform duration-300 group-hover:scale-105">
                   {name === "Instagram" ? (

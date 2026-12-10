@@ -6,11 +6,12 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 // Desktop-only custom cursor.
 //   default   → small dot + thin ring
 //   image     → ring grows, shows "VIEW"
-//   cta       → ring grows slightly, follows magnet
+//   cta       → ring grows slightly and shows the CTA label
 // Hides on touch devices and when the mouse leaves the window.
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
   const [variant, setVariant] = useState<"default" | "image" | "cta">("default");
+  const [label, setLabel] = useState("");
   const [visible, setVisible] = useState(false);
 
   const x = useMotionValue(-100);
@@ -37,9 +38,16 @@ export function Cursor() {
       if (!el) return;
       const tagged = el.closest("[data-cursor]");
       const tag = tagged?.getAttribute("data-cursor") || "";
-      if (tag === "image") setVariant("image");
-      else if (tag && tag.length > 0) setVariant("cta"); // any non-image label = CTA
-      else setVariant("default");
+      if (tag === "image") {
+        setVariant("image");
+        setLabel("VIEW");
+      } else if (tag === "cta" || tag.length > 0) {
+        setVariant("cta");
+        setLabel(tagged?.getAttribute("data-cursor-label") || "");
+      } else {
+        setVariant("default");
+        setLabel("");
+      }
     }
     function onLeave() {
       setVisible(false);
@@ -58,7 +66,7 @@ export function Cursor() {
 
   const ringSize =
     variant === "image" ? 84 : variant === "cta" ? 56 : 36;
-  const ringLabel = variant === "image" ? "VIEW" : "";
+  const ringLabel = variant === "image" ? "VIEW" : label;
 
   return (
     <>
@@ -89,7 +97,11 @@ export function Cursor() {
           height: ringSize,
           opacity: visible ? 1 : 0,
           backgroundColor:
-            variant === "image" ? "rgba(43,26,18,0.92)" : "rgba(0,0,0,0)",
+            variant === "image"
+              ? "rgba(43,26,18,0.92)"
+              : variant === "cta"
+                ? "rgba(184,92,59,0.14)"
+                : "rgba(0,0,0,0)",
         }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >

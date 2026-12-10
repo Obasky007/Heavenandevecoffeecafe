@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
+import { Cursor } from "@/components/site/Cursor";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
       <body
         className={`${fraunces.variable} ${dmSans.variable} antialiased bg-bone text-espresso`}
       >
+        <Cursor />
         {children}
       </body>
     </html>

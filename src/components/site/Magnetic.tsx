@@ -11,6 +11,7 @@ type MagneticProps = {
   href?: string;
   onClick?: () => void;
   "data-cursor"?: string;
+  "data-cursor-label"?: string;
 };
 
 export function Magnetic({
@@ -116,7 +117,8 @@ export function MagneticCTA({
       onClick={onClick}
       className={cls}
       strength={0.12}
-      data-cursor={cursorLabel}
+      data-cursor="cta"
+      data-cursor-label={cursorLabel}
     >
       <span className="group">{children}</span>
       <span className="inline-block w-4 h-px bg-current opacity-60" aria-hidden />
