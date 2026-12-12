@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Coffee, Sparkles } from "lucide-react";
 import { IMG } from "@/lib/images";
 import { MagneticCTA } from "./Magnetic";
@@ -13,29 +13,30 @@ const INTRO_SEEN_KEY = "heaven-eve-home-intro-seen";
 export function Hero({ onReveal }: { onReveal?: () => void }) {
   const prefersReducedMotion = useReducedMotion();
   const [revealed, setRevealed] = useState(false);
+  const isRevealed = revealed || prefersReducedMotion;
 
   useEffect(() => {
-    if (revealed) onReveal?.();
-  }, [onReveal, revealed]);
+    if (isRevealed) onReveal?.();
+  }, [isRevealed, onReveal]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
       sessionStorage.setItem(INTRO_SEEN_KEY, "true");
-      setRevealed(true);
     }
   }, [prefersReducedMotion]);
 
-  useEffect(() => {
-    if (sessionStorage.getItem(INTRO_SEEN_KEY) === "true") {
-      setRevealed(true);
-    }
+  useLayoutEffect(() => {
+    if (sessionStorage.getItem(INTRO_SEEN_KEY) !== "true") return;
+
+    const frame = window.requestAnimationFrame(() => setRevealed(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
     const previousBodyOverflow = document.body.style.overflow;
     const previousDocumentOverflow = document.documentElement.style.overflow;
 
-    if (!revealed) {
+    if (!isRevealed) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
     }
@@ -44,7 +45,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousDocumentOverflow;
     };
-  }, [revealed]);
+  }, [isRevealed]);
 
   function revealHero() {
     sessionStorage.setItem(INTRO_SEEN_KEY, "true");
@@ -54,13 +55,13 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
   return (
     <section
       id="top"
-      className={`relative isolate bg-bone ${revealed ? "" : "z-40"}`}
+      className={`relative isolate bg-bone ${isRevealed ? "" : "z-40"}`}
     >
       {/* Reserved hero position. The fixed intro video animates into this space. */}
       <div className="sticky top-0 z-0 h-[72svh] min-h-[360px] max-h-[780px] overflow-hidden bg-bark md:h-[78svh]">
         <motion.div
           className={
-            revealed
+            isRevealed
               ? "absolute inset-x-0 top-0 z-10 h-[72svh] min-h-[360px] max-h-[780px] overflow-hidden bg-bark md:h-[78svh]"
               : "fixed inset-x-0 top-0 z-40 h-[100svh] min-h-[360px] overflow-hidden bg-bark"
           }
@@ -70,7 +71,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
               : { height: "100svh", opacity: 0, clipPath: "inset(0 0 100% 0)" }
           }
           animate={
-            revealed
+            isRevealed
               ? { height: "72svh", opacity: 1, clipPath: "inset(0 0 0% 0)" }
               : { height: "100svh", opacity: 1, clipPath: "inset(0 0 0% 0)" }
           }
@@ -109,7 +110,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
           <motion.div
             className="absolute inset-x-0 bottom-0 z-10 px-4 pb-8 text-center sm:px-8 md:pb-12 lg:px-12"
             initial={false}
-            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE }}
           >
             <motion.h1 className="mx-auto max-w-[18ch] text-balance font-serif text-bone leading-none tracking-tight text-[clamp(2rem,7.2vw,5rem)]">
@@ -162,9 +163,9 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
 
       <motion.div
         className="relative z-10 bg-bone grain py-16 sm:py-20 md:py-28 overflow-hidden"
-        inert={!revealed}
+        inert={!isRevealed}
         initial={false}
-        animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE }}
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
