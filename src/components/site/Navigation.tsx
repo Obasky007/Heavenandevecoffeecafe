@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
@@ -29,12 +29,42 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
   }, []);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    if (open) document.body.style.overflow = "hidden";
+    if (!open) return;
+
+    const scrollY = window.scrollY;
+    const previousStyles = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      width: document.body.style.width,
+    };
+
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = "100%";
+
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousStyles.overflow;
+      document.body.style.position = previousStyles.position;
+      document.body.style.top = previousStyles.top;
+      document.body.style.width = previousStyles.width;
+      window.scrollTo(0, scrollY);
     };
   }, [open]);
+
+  function closeMenu(event: MouseEvent<HTMLAnchorElement>) {
+    setOpen(false);
+    const href = event.currentTarget.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+
+    event.preventDefault();
+    window.setTimeout(() => {
+      document.getElementById(href.slice(1))?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 0);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -185,7 +215,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
                 href="#top"
                 aria-label="Heaven & Eve — home"
                 className="flex items-center gap-3 text-espresso"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
               >
                 <Image
                   src="/heaven-eve-logo.png"
@@ -226,7 +256,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
                 <motion.a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="font-serif text-4xl sm:text-5xl py-5 border-b hairline"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -252,7 +282,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             >
               <a
                 href="#visit"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 className="btn-editorial w-full justify-center"
                 data-cursor="cta"
                 data-cursor-label="GO"

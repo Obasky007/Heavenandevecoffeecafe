@@ -8,6 +8,7 @@ import { MagneticCTA } from "./Magnetic";
 import { Reveal } from "./Reveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const INTRO_SEEN_KEY = "heaven-eve-home-intro-seen";
 
 export function Hero({ onReveal }: { onReveal?: () => void }) {
   const prefersReducedMotion = useReducedMotion();
@@ -19,9 +20,16 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
 
   useEffect(() => {
     if (prefersReducedMotion) {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "true");
       setRevealed(true);
     }
   }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (sessionStorage.getItem(INTRO_SEEN_KEY) === "true") {
+      setRevealed(true);
+    }
+  }, []);
 
   useEffect(() => {
     const previousBodyOverflow = document.body.style.overflow;
@@ -39,6 +47,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
   }, [revealed]);
 
   function revealHero() {
+    sessionStorage.setItem(INTRO_SEEN_KEY, "true");
     setRevealed(true);
   }
 
