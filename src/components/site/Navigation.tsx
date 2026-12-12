@@ -49,7 +49,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
       document.body.style.position = previousStyles.position;
       document.body.style.top = previousStyles.top;
       document.body.style.width = previousStyles.width;
-      window.scrollTo(0, scrollY);
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [open]);
 
@@ -76,7 +76,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
     const firstElement = focusableElements?.[0];
     const lastElement = focusableElements?.[focusableElements.length - 1];
 
-    firstElement?.focus();
+    firstElement?.focus({ preventScroll: true });
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -204,7 +204,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            className="fixed inset-0 z-[60] overflow-y-auto bg-bone grain lg:hidden"
+            className="fixed inset-0 z-[60] touch-pan-y overflow-y-auto overscroll-y-contain bg-bone grain [-webkit-overflow-scrolling:touch] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -237,7 +237,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
               <button
                 onClick={() => {
                   setOpen(false);
-                  menuButtonRef.current?.focus();
+                  menuButtonRef.current?.focus({ preventScroll: true });
                 }}
                 aria-label="Close menu"
                 className="group relative p-2 -mr-2 text-espresso transition-transform duration-300 hover:scale-105"
