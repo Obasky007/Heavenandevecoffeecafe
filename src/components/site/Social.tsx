@@ -24,7 +24,7 @@ export function Social() {
   return (
     <section
       id="social"
-      className="relative bg-bone grain py-24 md:py-36"
+      className="relative bg-paper grain py-24 md:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-12 gap-y-8 md:gap-x-10 mb-12 md:mb-16">

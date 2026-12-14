@@ -109,7 +109,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
         inert={!revealed}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-bone/92 backdrop-blur-md border-b hairline"
+            ? "bg-paper/92 backdrop-blur-md border-b hairline"
             : "bg-transparent border-b border-transparent"
         } ${revealed ? "" : "pointer-events-none"}`}
       >
@@ -204,7 +204,7 @@ export function Navigation({ revealed = true }: { revealed?: boolean }) {
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            className="fixed inset-0 z-[60] h-dvh touch-pan-y overflow-y-auto overscroll-y-contain bg-bone grain [-webkit-overflow-scrolling:touch] lg:hidden"
+            className="fixed inset-0 z-[60] h-dvh touch-pan-y overflow-y-auto overscroll-y-contain bg-paper grain [-webkit-overflow-scrolling:touch] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

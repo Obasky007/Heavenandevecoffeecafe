@@ -8,14 +8,14 @@ export function MenuPreview() {
   return (
     <section
       id="menu"
-      className="relative bg-bone grain py-24 md:py-36"
+      className="relative bg-paper grain py-24 md:py-36"
       aria-labelledby="menu-heading"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="mb-12 grid grid-cols-12 gap-y-8 md:mb-16 md:gap-x-10">
           <Reveal className="col-span-12 md:col-span-8">
             <div className="eyebrow mb-6 flex items-center gap-4">
-              <span className="text-mocha">— 03</span>
+              <span className="text-mocha">— 01</span>
               <span className="h-px w-10 bg-mocha/40" />
               <span>From the counter</span>
             </div>
@@ -88,7 +88,7 @@ export function MenuPreview() {
               variant="solid"
               cursorLabel="VIEW"
             >
-              View more
+              View Menu
             </MagneticCTA>
           </div>
         </div>

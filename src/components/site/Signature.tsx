@@ -86,7 +86,7 @@ export function Signature() {
         <div className="grid grid-cols-12 gap-y-8 md:gap-x-10 mb-16 md:mb-24">
           <Reveal className="col-span-12 md:col-span-8">
             <div className="eyebrow flex items-center gap-4 mb-6 !text-latte/80">
-              <span className="text-latte/60">— 02</span>
+              <span className="text-latte/60">— 03</span>
               <span className="w-10 h-px bg-latte/40" />
               <span>Signature Experience</span>
             </div>

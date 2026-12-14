@@ -15,7 +15,7 @@ const NAV = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-bone grain border-t hairline">
+    <footer className="relative bg-paper grain border-t hairline">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-20 md:pt-28 pb-10">
         {/* Top — oversized brand mark + tagline */}
         <Reveal>

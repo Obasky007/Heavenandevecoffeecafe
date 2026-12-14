@@ -25,7 +25,7 @@ export default function Home() {
   const [heroRevealed, setHeroRevealed] = useState(false);
 
   return (
-    <main className="min-h-screen flex flex-col bg-bone text-espresso relative">
+    <main className="min-h-screen flex flex-col bg-paper text-espresso relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -34,9 +34,9 @@ export default function Home() {
       />
       <Navigation revealed={heroRevealed} />
       <Hero onReveal={() => setHeroRevealed(true)} />
+      <MenuPreview />
       <BrandIntro />
       <Signature />
-      <MenuPreview />
       <TheSpace />
       <Social />
       <Visit />

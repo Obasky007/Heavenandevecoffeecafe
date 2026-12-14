@@ -55,7 +55,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
   return (
     <section
       id="top"
-      className={`relative isolate bg-bone ${isRevealed ? "" : "z-40"}`}
+      className={`relative isolate bg-paper ${isRevealed ? "" : "z-40"}`}
     >
       {/* Reserved hero position. The fixed intro video animates into this space. */}
       <div className="sticky top-0 z-0 h-[72svh] min-h-[360px] max-h-[780px] overflow-hidden bg-bark md:h-[78svh]">
@@ -162,7 +162,7 @@ export function Hero({ onReveal }: { onReveal?: () => void }) {
       </div>
 
       <motion.div
-        className="relative z-10 bg-bone grain py-16 sm:py-20 md:py-28 overflow-hidden"
+        className="relative z-10 bg-paper grain py-16 sm:py-20 md:py-28 overflow-hidden"
         inert={!isRevealed}
         initial={false}
         animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}

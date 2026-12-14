@@ -6,14 +6,14 @@ import { Reveal } from "./Reveal";
 export function BrandIntro() {
   return (
     <section
-      className="relative bg-bone grain py-20 md:py-32"
+      className="relative bg-paper grain py-20 md:py-32"
       aria-label="About Heaven & Eve"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Eyebrow */}
         <Reveal>
           <div className="eyebrow flex items-center gap-4 mb-12 md:mb-16">
-            <span className="text-mocha">— 01</span>
+            <span className="text-mocha">— 02</span>
             <span className="w-10 h-px bg-mocha/40" />
             <span>The Café</span>
           </div>
